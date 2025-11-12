@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Para Zenyace 💌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(270deg, #ffc4d6, #ffd6e0, #fff0f5);
+      background-size: 600% 600%;
+      animation: bgMove 10s ease infinite;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .photo {
+      position: absolute;
+      width: 160px;
+      height: 210px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo.left {
+      left: 10%;
+      top: 30%;
+      animation-delay: 0s;
+    }
+
+    .photo.right {
+      right: 10%;
+      top: 60%;
+      animation-delay: 3s;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .envelope {
+      position: relative;
+      width: 200px;
+      height: 130px;
+      background-color: #ff9eb5;
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+      transition: all 0.6s ease;
+      z-index: 2;
+    }
+
+    .open-btn {
+      background: #ff5f7e;
+      border: none;
+      color: white;
+      font-size: 20px;
+      padding: 15px 35px;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+
+    .open-btn:hover {
+      background: #ff3366;
+      transform: scale(1.1);
+    }
+
+    .letter {
+      position: absolute;
+      width: 340px;
+      max-width: 90%;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      opacity: 0;
+      transform: scale(0);
+      text-align: center;
+      transition: 0.8s ease;
+      z-index: 3;
+    }
+
+    .letter.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .letter h1 {
+      color: #ff4f7b;
+      font-family: "Dancing Script", cursive;
+      font-size: 2em;
+      margin-bottom: 15px;
+    }
+
+    .signature {
+      margin-top: 20px;
+      color: #777;
+      font-style: italic;
+    }
+
+    /* Corazones flotantes */
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      color: #ff99b9;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-100vh); opacity: 0; }
+    }
+
+    /* 📱 Ajustes para pantallas pequeñas */
+    @media (max-width: 600px) {
+      .photo {
+        width: 110px;
+        height: 150px;
+      }
+      .photo.left { left: 5%; top: 25%; }
+      .photo.right { right: 5%; top: 65%; }
+      .open-btn {
+        font-size: 16px;
+        padding: 12px 25px;
+      }
+      .letter {
+        padding: 20px;
+      }
+      .letter h1 {
+        font-size: 1.6em;
+      }
+      .signature {
+        font-size: 0.9em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="photo left"><img src="images/foto1.jpeg" alt="foto 1"></div>
+  <div class="photo right"><img src="images/foto2.jpeg" alt="foto 2"></div>
+
+  <div class="envelope" id="envelope">
+    <button class="open-btn" id="openBtn">Abrir 💌</button>
+  </div>
+
+  <div class="letter" id="letter">
+    <h1>Para Zenyace 💖</h1>
+    <p id="typed"></p>
+    <div class="signature">— Con cariño, tu admirador 💫</div>
+  </div>
+
+  <audio id="song" src="audio/rola.mp3" preload="auto"></audio>
+
+  <script>
+    const btn = document.getElementById("openBtn");
+    const letter = document.getElementById("letter");
+    const envelope = document.getElementById("envelope");
+    const song = document.getElementById("song");
+    const typedText = document.getElementById("typed");
+
+    const mensaje = "Desde que te vi supe que había algo especial en ti 💖 Cada sonrisa tuya ilumina mi día y cada pensamiento tuyo me saca una sonrisa. Esta carta es solo un pequeño detalle para recordarte lo increíble que eres 💕";
+
+    btn.addEventListener("click", () => {
+      envelope.style.opacity = "0";
+      envelope.style.transform = "scale(0.5)";
+      setTimeout(() => {
+        envelope.style.display = "none";
+        letter.classList.add("show");
+        song.play();
+
+        let i = 0;
+        const escribir = () => {
+          if (i < mensaje.length) {
+            typedText.textContent += mensaje.charAt(i);
+            i++;
+            setTimeout(escribir, 45);
+          }
+        };
+        escribir();
+
+        // Generar corazones flotantes
+        setInterval(() => {
+          const heart = document.createElement("div");
+          heart.classList.add("heart");
+          heart.textContent = "💗";
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.fontSize = 15 + Math.random() * 20 + "px";
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 6000);
+        }, 400);
+      }, 600);
+    });
+  </script>
+</body>
+</html>
